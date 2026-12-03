@@ -18,7 +18,8 @@ describe('package scaffold & dual ESM/CJS builds', () => {
     expect(typeof errorKitSrc.errorHandler).toBe('function');
     expect(typeof listQuerySrc.parseListQuery).toBe('function');
     expect(typeof listQuerySrc.buildPageMeta).toBe('function');
-    expect(logRedactorSrc.LOG_REDACTOR_MODULE).toBe('log-redactor');
+    expect(typeof logRedactorSrc.redact).toBe('function');
+    expect(typeof logRedactorSrc.createRedactor).toBe('function');
     expect(Object.keys(rootSrc).sort()).toEqual(
       [
         ...Object.keys(errorKitSrc),
