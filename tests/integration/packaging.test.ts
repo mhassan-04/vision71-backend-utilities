@@ -16,7 +16,8 @@ describe('package scaffold & dual ESM/CJS builds', () => {
   it('exposes all three utility modules from the root barrel', () => {
     expect(typeof errorKitSrc.AppError).toBe('function');
     expect(typeof errorKitSrc.errorHandler).toBe('function');
-    expect(listQuerySrc.LIST_QUERY_MODULE).toBe('list-query');
+    expect(typeof listQuerySrc.parseListQuery).toBe('function');
+    expect(typeof listQuerySrc.buildPageMeta).toBe('function');
     expect(logRedactorSrc.LOG_REDACTOR_MODULE).toBe('log-redactor');
     expect(Object.keys(rootSrc).sort()).toEqual(
       [
