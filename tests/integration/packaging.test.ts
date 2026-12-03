@@ -14,7 +14,8 @@ const requireCjs = createRequire(import.meta.url);
 
 describe('package scaffold & dual ESM/CJS builds', () => {
   it('exposes all three utility modules from the root barrel', () => {
-    expect(errorKitSrc.ERROR_KIT_MODULE).toBe('error-kit');
+    expect(typeof errorKitSrc.AppError).toBe('function');
+    expect(typeof errorKitSrc.errorHandler).toBe('function');
     expect(listQuerySrc.LIST_QUERY_MODULE).toBe('list-query');
     expect(logRedactorSrc.LOG_REDACTOR_MODULE).toBe('log-redactor');
     expect(Object.keys(rootSrc).sort()).toEqual(

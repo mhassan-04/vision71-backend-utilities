@@ -1,4 +1,27 @@
 /**
- * Subpath identifier for the error-kit module (implemented in Phase 2).
+ * Error Kit: consistent error classes, framework-agnostic mappers/formatters,
+ * and thin Express 4 & 5 adapters.
  */
-export const ERROR_KIT_MODULE = 'error-kit' as const;
+export {
+  AppError,
+  formatErrorBody,
+  toAppError,
+  type DefaultErrorEnvelope,
+  type ErrorFormatContext,
+  type ErrorMapper,
+  type FormatErrorOptions,
+} from './core.js';
+
+export {
+  asyncHandler,
+  errorHandler,
+  notFoundHandler,
+  type AsyncRequestHandler,
+  type ErrorHandlerOptions,
+  type ErrorMiddleware,
+  type Middleware,
+  type NextFn,
+  type OnErrorContext,
+  type RequestLike,
+  type ResponseLike,
+} from './express.js';
